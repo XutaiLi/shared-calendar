@@ -11,12 +11,32 @@
 .ownerMark { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 0 2px 1px 4px; vertical-align: middle; }
 .owner-xuxuxu { background-color: #5a866d; }
 .owner-taitaitai { background-color: #9a80b2; }
-.chipTitle .ownerMark, .lineTitle .ownerMark, .weekBlock .ownerMark { opacity: .86; }
 .sharedBy { align-self: center; font-size: 13px; color: var(--muted); }
 .sharedDetail { display: grid; gap: 8px; }
-.ownSchedule[aria-pressed=true] { background: var(--pine); border-color: var(--pine); color: #fff; }
+.ownerFilters { flex-shrink: 0; }
+.ownerFilters .tab { white-space: nowrap; }
+.ownerFilters .tab[aria-pressed=true] { background: #daeadc; box-shadow: inset 0 0 0 1px #bed5c1; color: #20483e; font-weight: 700; }
+.calendarEventHead { display: flex; width: 100%; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.calendarEventHead > :first-child { min-width: 0; }
+.eventOwnerBadge { display: inline-flex; align-items: center; flex: 0 0 auto; padding: 1px 4px; border: 1px solid transparent; border-radius: 4px; font: 700 11px/1.2 var(--sans); white-space: nowrap; }
+.eventOwnerBadge.mine { background: #245b4e; color: #fff; }
+.eventOwnerBadge.partner { border-color: #856aa0; background: #fcf9ff; color: #52396f; }
+.calendarEventHead .eventOwnerBadge { margin-inline-start: auto; }
+.completed .eventOwnerBadge { text-decoration: none; }
+.weekBlock .calendarEventHead { gap: 2px; }
+.weekBlock .calendarEventHead time { overflow: hidden; text-overflow: ellipsis; }
+.weekBlock .eventOwnerBadge, .weekFloat .eventOwnerBadge { font-size: 10px; padding: 0 3px; }
+.weekAdvisorStatus { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+.scheduleLine .eventOwnerBadge { margin-inline-start: auto; }
+.scheduleLine .mentorState + .eventOwnerBadge { margin-inline-start: 0; }
 @media (max-width: 760px) {
   .sharedAccount > span:first-child { display: none; }
   .sharedAccount #sharedAccount::before { display: none; }
+}
+@media (max-width: 620px) {
+  .calchip .calendarEventHead:has(.eventOwnerBadge) { flex-wrap: wrap; gap: 1px; }
+  .calchip .calendarEventHead .eventOwnerBadge { order: -1; font-size: 10px; padding-inline: 2px; }
+  .calchip .calendarEventHead .chipWhen { flex-basis: 100%; overflow-wrap: anywhere; }
+  .ownerFilters .tab { padding-inline: 7px; }
 }
 @media print { .signin, .sharedAccount { display: none !important; } }
