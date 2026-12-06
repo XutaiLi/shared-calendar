@@ -1,0 +1,22 @@
+[hidden] { display: none !important; }
+.signin { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+.signin form { width: min(100%, 390px); padding: 27px; }
+.signin h1 { margin-bottom: 19px; }
+.signin button { width: 100%; }
+.signin .error:empty { display: none; }
+.sharedAccount { display: flex; align-items: center; gap: 11px; white-space: nowrap; }
+.sharedAccount #sharedAccount { color: var(--ink); font-weight: 600; }
+.sharedAccount #sharedAccount::before { content: ''; border-left: 1px solid var(--border); margin-right: 11px; }
+.sharedAccount .quiet { padding-inline: 4px; }
+.ownerMark { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 0 2px 1px 4px; vertical-align: middle; }
+.owner-xuxuxu { background-color: #5a866d; }
+.owner-taitaitai { background-color: #9a80b2; }
+.chipTitle .ownerMark, .lineTitle .ownerMark, .weekBlock .ownerMark { opacity: .86; }
+.sharedBy { align-self: center; font-size: 13px; color: var(--muted); }
+.sharedDetail { display: grid; gap: 8px; }
+.ownSchedule[aria-pressed=true] { background: var(--pine); border-color: var(--pine); color: #fff; }
+@media (max-width: 760px) {
+  .sharedAccount > span:first-child { display: none; }
+  .sharedAccount #sharedAccount::before { display: none; }
+}
+@media print { .signin, .sharedAccount { display: none !important; } }

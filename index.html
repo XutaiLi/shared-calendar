@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#193e38">
+  <title>日程</title>
+  <style>
+    :root { font: 16px/1.55 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #203a34; background: #f5f7f3; }
+    * { box-sizing: border-box; }
+    body { display: grid; place-items: center; min-height: 100dvh; margin: 0; padding: 20px; }
+    form { display: grid; gap: 14px; width: min(100%, 390px); padding: 27px; background: #fff; border: 1px solid #dbe3dd; border-radius: 12px; }
+    h1, p { margin: 0; }
+    h1 { font-size: 28px; }
+    label { display: grid; gap: 4px; font-size: 14px; }
+    input, button { width: 100%; min-height: 40px; border: 1px solid #cbd7cd; border-radius: 7px; padding: 8px 12px; font: inherit; }
+    button { background: #245b4e; color: #fff; font-weight: 650; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: default; }
+    #loginStatus { color: #905034; font-size: 14px; }
+    #loginStatus:empty { display: none; }
+  </style>
+  <script type="module" src="./entry.js"></script>
+</head>
+<body>
+  <form id="login" aria-labelledby="title">
+    <h1 id="title">日程</h1>
+    <label>账号<input name="username" autocomplete="username" required></label>
+    <label>密码<input name="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4}" maxlength="4" required></label>
+    <p id="loginStatus" role="status"></p>
+    <button type="submit" disabled>登录</button>
+  </form>
+</body>
+</html>
